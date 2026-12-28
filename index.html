@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مفاجأة نور ❤️ 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <section id="lock" class="screen">
+    <div id="lockIcon" class="heart">🔒</div>
+    <h1 class="name" dir="ltr"><span>N</span><span>O</span><span>U</span><span>R</span></h1>
+    <p class="big">أهلًا بصاحبة أجمل اسم ❤️</p>
+    <p>المفاجأة دي معمولة مخصوص ليكي يا نور</p>
+    <form id="form" class="glass" novalidate>
+      <label for="pass">عشان تفتحي المفاجأة لازم تعرفي السر 🔐</label>
+      <input id="pass" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••••••">
+      <button type="button" id="peek" class="link">إظهار كلمة المرور</button>
+      <button type="submit" class="btn">Unlock</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="site" hidden>
+    <section class="screen">
+      <h2 id="heroName" class="giant" dir="ltr" aria-label="NOUR"></h2>
+      <p class="big">سنة جديدة بدأت.. وأجمل أمنياتي إنك تكوني فيها ❤️</p>
+      <button class="btn" id="start">افتحي مفاجأتك يا نور</button>
+    </section>
+
+    <section class="screen" id="letterSec">
+      <article class="glass letter">
+        <p id="letter" aria-live="off"></p>
+        <button class="link" id="skip">اعرضي الرسالة كاملة</button>
+      </article>
+    </section>
+
+    <section class="screen" id="year">
+      <h2 class="giant gold" dir="ltr">2027</h2>
+      <p class="big">365 يوم جديد.. وأمنيتي إن كل يوم فيهم يكون فيه ضحكة منك.</p>
+      <button class="btn" id="party">احتفلي معايا 🎉</button>
+    </section>
+
+    <section class="screen" id="giftSec">
+      <p id="hint">دوسي على الصندوق 🎁</p>
+      <button id="gift" aria-label="افتحي صندوق الهدية">
+        <span class="cube">
+          <i class="face base front"></i><i class="face base back"></i>
+          <i class="face base right"></i><i class="face base left"></i>
+          <span class="lid">
+            <i class="face cap front"></i><i class="face cap back"></i>
+            <i class="face cap right"></i><i class="face cap left"></i>
+            <i class="face top"></i><b class="bow"></b>
+          </span>
+        </span>
+      </button>
+      <div id="giftMsg" hidden>
+        <h3>مفاجأة صغيرة.. لشخص كبير في قلبي ❤️</h3>
+        <p class="big late">بحبك يا نور، ويا رب تكون كل سنيني الجاية مليانة بوجودك وفرحتك.</p>
+      </div>
+    </section>
+
+    <section class="screen">
+      <h2>أمنياتي ليكي في 2027</h2>
+      <p>دوسي على كل أمنية</p>
+      <div class="cards">
+        <button class="card glass"><span>🌸</span>أتمنى أشوفك سعيدة دايمًا.</button>
+        <button class="card glass"><span>🌟</span>أتمنى تحققي كل أحلامك.</button>
+        <button class="card glass"><span>🏆</span>أتمنى السنة دي تكون مليانة نجاح ليكي.</button>
+        <button class="card glass"><span>😊</span>أتمنى تفضلي مبتسمة دايمًا.</button>
+        <button class="card glass"><span>💞</span>أتمنى نعيش ذكريات جميلة سوا.</button>
+      </div>
+    </section>
+
+    <section class="screen end">
+      <div class="heart huge">❤</div>
+      <p class="final">نور.. ❤️
+
+مش مهم السنة هتكون رقم كام،
+المهم إنك تفضلي من أجمل الحاجات في أيامي.
+
+كل سنة وإنتِ نور حياتي،
+وكل سنة وأنا بقولك:
+
+بحبك ❤️</p>
+      <button class="btn" id="again">شاهدي المفاجأة من جديد</button>
+      <footer dir="ltr">Made with Love by Mohamed ❤️</footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

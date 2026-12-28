@@ -1,0 +1,187 @@
+:root {
+  color-scheme: dark;
+  --black: #07030c;
+  --plum: #3a1060;
+  --pink: #ff4f9a;
+  --violet: #9b5cff;
+  --gold: #ffd27a;
+  --text: #fff0f7;
+  --display: "Aref Ruqaa", "Amiri", serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Tajawal", Tahoma, sans-serif;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 85% 10%, #3a1060aa, transparent 45%),
+    radial-gradient(circle at 10% 80%, #6b0f4588, transparent 45%),
+    var(--black);
+  background-attachment: fixed;
+}
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 3rem 1.2rem;
+  position: relative;
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.5; }
+h2 { font-size: clamp(2rem, 6vw, 3.5rem); }
+h3 { font-size: clamp(1.7rem, 5vw, 3rem); color: var(--gold); }
+.big { font-size: clamp(1.2rem, 3.5vw, 1.8rem); max-width: 34ch; }
+
+/* النصوص المضيئة */
+.name, .giant {
+  font-size: clamp(4.5rem, 22vw, 13rem);
+  line-height: 1.1;
+  text-shadow: 0 0 20px var(--pink), 0 0 60px var(--violet);
+}
+.name { font-size: clamp(3rem, 14vw, 6rem); }
+.name span { display: inline-block; animation: float 2.4s ease-in-out infinite; }
+.name span:nth-child(2) { animation-delay: .2s; }
+.name span:nth-child(3) { animation-delay: .4s; }
+.name span:nth-child(4) { animation-delay: .6s; }
+#heroName { min-height: 1.1em; }
+.gold { color: var(--gold); text-shadow: 0 0 25px #ffae35, 0 0 80px var(--pink); }
+
+.glass {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 210, 122, .28);
+  border-radius: 28px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px #0008, inset 0 0 30px #ff4f9a14;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn {
+  padding: .75rem 2.2rem;
+  border: 0;
+  border-radius: 50px;
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--pink), var(--violet));
+  box-shadow: 0 0 22px #ff4f9a99;
+  transition: transform .3s, box-shadow .3s;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 40px var(--pink); }
+.link { background: none; border: 0; text-decoration: underline; opacity: .75; }
+
+/* شاشة القفل */
+#lock { transition: opacity 1s, transform 1s, filter 1s; }
+#lock.leaving { opacity: 0; transform: scale(1.15); filter: blur(10px); }
+#form { width: min(100%, 420px); padding: 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+#pass {
+  width: 100%;
+  padding: .7rem 1rem;
+  text-align: center;
+  border-radius: 50px;
+  border: 1px solid #ffffff44;
+  background: #0006;
+}
+#error { color: #ff9cc4; min-height: 1.9em; }
+.shake { animation: shake .45s; }
+.heart {
+  font-size: 4rem;
+  color: var(--pink);
+  filter: drop-shadow(0 0 25px var(--pink));
+  animation: beat 1.5s ease-in-out infinite;
+}
+.huge { font-size: clamp(8rem, 35vw, 14rem); line-height: 1.1; }
+
+/* الموقع */
+#site { animation: fadeIn 1.5s both; }
+.letter { width: min(100%, 680px); padding: clamp(1.4rem, 5vw, 3rem); }
+#letter, .final { white-space: pre-line; font-family: var(--display); font-size: clamp(1.2rem, 3.5vw, 1.6rem); }
+#letter { text-align: right; min-height: 12em; }
+.reveal { opacity: 0; transform: translateY(40px) scale(.96); transition: opacity 1s, transform 1s; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* صندوق الهدية ثلاثي الأبعاد */
+#gift {
+  --s: min(190px, 48vw);
+  background: none;
+  border: 0;
+  width: var(--s);
+  height: var(--s);
+  margin: 3rem 0;
+  perspective: 800px;
+  animation: float 3s ease-in-out infinite;
+}
+.cube, .lid { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.cube { transform: rotateX(-20deg) rotateY(-35deg); }
+.face {
+  position: absolute;
+  left: 0;
+  width: var(--s);
+  background:
+    linear-gradient(90deg, transparent 42%, #b8842e 42%, var(--gold) 50%, #b8842e 58%, transparent 58%),
+    linear-gradient(135deg, #ff4f9a, #6d22b8);
+  box-shadow: inset 0 0 25px #0005, 0 0 18px #ff4f9a66;
+}
+.base { top: calc(var(--s) * .25); height: calc(var(--s) * .75); }
+.front { transform: translateZ(calc(var(--s) / 2)); }
+.back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.lid { transition: transform 1.4s cubic-bezier(.2, .8, .2, 1), opacity 1.4s; }
+.cap { left: calc(var(--s) * -.05); width: calc(var(--s) * 1.1); top: calc(var(--s) * .08); height: calc(var(--s) * .22); }
+.cap.front { transform: translateZ(calc(var(--s) * .55)); }
+.cap.back { transform: rotateY(180deg) translateZ(calc(var(--s) * .55)); }
+.cap.right { transform: rotateY(90deg) translateZ(calc(var(--s) * .55)); }
+.cap.left { transform: rotateY(-90deg) translateZ(calc(var(--s) * .55)); }
+.top {
+  left: calc(var(--s) * -.05);
+  top: calc(var(--s) * -.47);
+  width: calc(var(--s) * 1.1);
+  height: calc(var(--s) * 1.1);
+  transform: rotateX(90deg);
+}
+.bow { position: absolute; top: calc(var(--s) * -.12); left: 20%; width: 60%; height: calc(var(--s) * .2); }
+.bow::before, .bow::after {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  border: 7px solid var(--gold);
+  border-radius: 50%;
+}
+.bow::before { left: 0; transform: rotate(20deg); }
+.bow::after { right: 0; transform: rotate(-20deg); }
+#gift.open { animation: none; }
+#gift.open .lid { transform: translateY(calc(var(--s) * -.9)) rotateX(-30deg) rotateZ(20deg); opacity: 0; }
+#giftMsg { animation: pop 1.2s .5s both; }
+.late { margin: 1rem auto 0; animation: fadeIn 1.5s 2s both; }
+
+/* البطاقات */
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; max-width: 900px; }
+.card { flex: 1 1 240px; max-width: 280px; padding: 1.5rem; font-size: 1.15rem; }
+.card span { display: block; font-size: 2.4rem; }
+.card.show:hover { transform: translateY(-8px); }
+.card.show.loved { border-color: var(--pink); box-shadow: 0 0 35px #ff4f9a88; }
+
+.end { background: #000; }
+.final { max-width: 36ch; }
+footer { color: var(--gold); margin-top: 1rem; }
+#again, footer, .end p, .end .heart { position: relative; }
+
+@keyframes float { 50% { transform: translateY(-14px); } }
+@keyframes beat { 15%, 45% { transform: scale(1.15); } 30% { transform: scale(1); } }
+@keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .heart, .name span, #gift { animation: none; }
+}
